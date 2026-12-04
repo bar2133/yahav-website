@@ -108,7 +108,7 @@ export const about = {
   ],
   stats: [
     { value: '5+', label: 'שנות ניסיון' },
-    { value: '50+', label: 'מתאמנים' },
+    { value: '30+', label: 'מתאמנים' },
     { value: '3', label: 'הסמכות מקצועיות' },
   ],
   credentialsTitle: 'הסמכות',

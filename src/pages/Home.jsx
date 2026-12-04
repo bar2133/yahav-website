@@ -15,7 +15,7 @@ export default function Home() {
       <section className="hero">
         {hero.image ? (
           <picture className="hero__media">
-            {hero.imageMobile && <source media="(max-width: 760px)" srcSet={hero.imageMobile} />}
+            {hero.imageMobile && <source media="(max-width: 560px)" srcSet={hero.imageMobile} />}
             <img src={hero.image} alt="" fetchPriority="high" decoding="async" />
           </picture>
         ) : (

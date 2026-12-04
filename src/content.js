@@ -36,22 +36,31 @@ export const home = {
     { title: 'ליווי צמוד', text: 'מעקב שבועי, התאמות ומענה בוואטסאפ לאורך כל הדרך.' },
     { title: 'תוצאות מדידות', text: 'מדדים ברורים מההתחלה – רואים את ההתקדמות בעיניים.' },
   ],
+  // Words in the scrolling band
+  marquee: ['כוח', 'חיטוב', 'הכוונה תזונתית', 'ליווי אישי', 'התמדה', 'תוצאות'],
   featuredTitle: 'התוכניות',
   testimonialsTitle: 'מה אומרים המתאמנים',
   testimonials: [
     {
       name: 'נועה, 29',
-      result: 'ירידה של 8 ק״ג ב-12 שבועות',
+      // Big figure at the top of the card: number, unit, and a short line under it
+      stat: '8',
+      unit: 'ק״ג',
+      result: 'ירידה ב-12 שבועות',
       quote: 'בפעם הראשונה הרגשתי שיש תוכנית שבאמת מתאימה לחיים שלי. לא ויתרתי אף שבוע.',
     },
     {
       name: 'אורי, 35',
-      result: 'תוספת של 40 ק״ג בסקוואט',
+      stat: '40',
+      unit: 'ק״ג',
+      result: 'תוספת בסקוואט',
       quote: 'הליווי השבועי עשה את כל ההבדל. כל שאלה קיבלה תשובה, וכל שבוע ידעתי בדיוק מה לעשות.',
     },
     {
       name: 'מיכל, 42',
-      result: 'חזרה לריצה אחרי פציעה',
+      stat: '12',
+      unit: 'שבועות',
+      result: 'מפציעה חזרה לריצה',
       quote: 'בניית כוח הדרגתית וסבלנית. היום אני חזקה יותר משהייתי לפני הפציעה.',
     },
   ],
@@ -162,6 +171,44 @@ export const plans = {
     text: 'שלחו הודעה ונבחר יחד את המסלול שמתאים למטרה, ללו״ז ולתקציב שלכם.',
   },
   faqHelp: 'לא מצאתם תשובה? שלחו הודעה',
+  // Short quiz that recommends a plan. Each answer gives points to plan ids; most points wins.
+  quiz: {
+    eyebrow: 'שאלון קצר',
+    title: 'איזה מסלול מתאים לי?',
+    text: 'שלוש שאלות, חצי דקה – ותקבלו המלצה.',
+    resultTitle: 'המסלול שמתאים לכם',
+    resultCta: 'דברו איתי על המסלול הזה',
+    restart: 'להתחיל מחדש',
+    questions: [
+      {
+        id: 'goal',
+        q: 'מה המטרה העיקרית שלכם?',
+        options: [
+          { label: 'ירידה במשקל וחיטוב', scores: { coaching: 1 } },
+          { label: 'בניית שריר וכוח', scores: { personal: 1 } },
+          { label: 'כושר ובריאות כללית', scores: { online: 1 } },
+        ],
+      },
+      {
+        id: 'experience',
+        q: 'כמה ניסיון יש לכם באימונים?',
+        options: [
+          { label: 'מתחילים לגמרי', scores: { coaching: 1, personal: 1 } },
+          { label: 'מתאמנים מדי פעם', scores: { coaching: 1 } },
+          { label: 'מתאמנים באופן קבוע', scores: { online: 1 } },
+        ],
+      },
+      {
+        id: 'style',
+        q: 'איך הכי נוח לכם להתאמן?',
+        options: [
+          { label: 'לבד, עם תוכנית מסודרת', scores: { online: 3 } },
+          { label: 'לבד, אבל עם ליווי צמוד מרחוק', scores: { coaching: 3 } },
+          { label: 'פנים אל פנים עם מאמן', scores: { personal: 3 } },
+        ],
+      },
+    ],
+  },
   faqTitle: 'שאלות נפוצות',
   faq: [
     {

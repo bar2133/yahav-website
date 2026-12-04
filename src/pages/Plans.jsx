@@ -1,6 +1,8 @@
 import { plans, whatsappLink } from '../content.js'
 import CtaBand from '../components/CtaBand.jsx'
 import ImageSlot from '../components/ImageSlot.jsx'
+import PlanQuiz from '../components/PlanQuiz.jsx'
+import StickyPlanBar from '../components/StickyPlanBar.jsx'
 import Price from '../components/Price.jsx'
 import { ArrowForward, Check, Plus } from '../components/Icons.jsx'
 
@@ -26,6 +28,7 @@ export default function Plans() {
             <article
               className={`plan${plan.featured ? ' plan--featured' : ''}`}
               key={plan.id}
+              data-plan-id={plan.id}
               data-reveal
               style={delay(i)}
             >
@@ -66,6 +69,12 @@ export default function Plans() {
         )}
       </section>
 
+      <section className="section section--sage">
+        <div className="container" data-reveal>
+          <PlanQuiz />
+        </div>
+      </section>
+
       <section className="section section--surface">
         <div className="container faq-layout">
           <div data-reveal>
@@ -89,6 +98,7 @@ export default function Plans() {
       </section>
 
       <CtaBand title={plans.cta.title} text={plans.cta.text} />
+      <StickyPlanBar messageFor={planMessage} />
     </div>
   )
 }

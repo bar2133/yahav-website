@@ -1,7 +1,9 @@
 import { about, home, plans, whatsappLink } from '../content.js'
 import { hrefFor } from '../router.js'
+import CountUp from '../components/CountUp.jsx'
 import CtaBand from '../components/CtaBand.jsx'
 import ImageSlot from '../components/ImageSlot.jsx'
+import Marquee from '../components/Marquee.jsx'
 import Price from '../components/Price.jsx'
 import { ArrowForward } from '../components/Icons.jsx'
 
@@ -41,7 +43,7 @@ export default function Home() {
           {about.stats.map((s) => (
             <div className="proof__item" key={s.label}>
               <span className="proof__value">
-                <bdi dir="ltr">{s.value}</bdi>
+                <CountUp value={s.value} />
               </span>
               <span className="proof__label">{s.label}</span>
             </div>
@@ -91,6 +93,8 @@ export default function Home() {
         </div>
       </section>
 
+      <Marquee items={home.marquee} />
+
       <section className="section section--surface">
         <div className="container">
           <div className="section-head" data-reveal>
@@ -116,7 +120,12 @@ export default function Home() {
           <div className="testimonials">
             {home.testimonials.map((t, i) => (
               <figure className="testimonial" key={t.name} data-reveal style={delay(i)}>
-                <div className="testimonial__result">{t.result}</div>
+                <div className="testimonial__stat">
+                  <span className="testimonial__number">
+                    <bdi dir="ltr">{t.stat}</bdi> <span className="testimonial__unit">{t.unit}</span>
+                  </span>
+                  <span className="testimonial__result">{t.result}</span>
+                </div>
                 <blockquote className="testimonial__quote">{t.quote}</blockquote>
                 <figcaption className="testimonial__person">
                   <span className="testimonial__avatar" aria-hidden="true">

@@ -1,4 +1,5 @@
 import { about } from '../content.js'
+import CountUp from '../components/CountUp.jsx'
 import CtaBand from '../components/CtaBand.jsx'
 import ImageSlot from '../components/ImageSlot.jsx'
 import { Check } from '../components/Icons.jsx'
@@ -24,7 +25,7 @@ export default function About() {
               {about.stats.map((s) => (
                 <div key={s.label}>
                   <span className="stat__value">
-                    <bdi dir="ltr">{s.value}</bdi>
+                    <CountUp value={s.value} />
                   </span>
                   <span className="stat__label">{s.label}</span>
                 </div>

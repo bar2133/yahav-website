@@ -2,6 +2,7 @@ import { about } from '../content.js'
 import CountUp from '../components/CountUp.jsx'
 import CtaBand from '../components/CtaBand.jsx'
 import ImageSlot from '../components/ImageSlot.jsx'
+import WeekTimeline from '../components/WeekTimeline.jsx'
 import { Check } from '../components/Icons.jsx'
 
 export default function About() {
@@ -43,6 +44,14 @@ export default function About() {
           </div>
         </div>
       </section>
+
+      {about.secondImage && (
+        <div className="container about-wide" data-reveal>
+          <ImageSlot src={about.secondImage} alt={about.secondImageAlt} />
+        </div>
+      )}
+
+      <WeekTimeline />
 
       <CtaBand title={about.cta.title} text={about.cta.text} />
     </div>

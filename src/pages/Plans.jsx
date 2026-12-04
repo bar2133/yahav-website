@@ -1,10 +1,11 @@
 import { plans, whatsappLink } from '../content.js'
 import CtaBand from '../components/CtaBand.jsx'
+import FaqList from '../components/FaqList.jsx'
 import ImageSlot from '../components/ImageSlot.jsx'
 import PlanQuiz from '../components/PlanQuiz.jsx'
 import StickyPlanBar from '../components/StickyPlanBar.jsx'
 import Price from '../components/Price.jsx'
-import { ArrowForward, Check, Plus } from '../components/Icons.jsx'
+import { ArrowForward, Check } from '../components/Icons.jsx'
 
 const planMessage = (name) => `היי, אשמח לשמוע פרטים על מסלול "${name}" 💪`
 const delay = (i) => ({ transitionDelay: `${i * 90}ms` })
@@ -83,16 +84,8 @@ export default function Plans() {
               {plans.faqHelp} <ArrowForward size={14} />
             </a>
           </div>
-          <div className="faq" data-reveal>
-            {plans.faq.map((item) => (
-              <details key={item.q}>
-                <summary>
-                  {item.q}
-                  <Plus />
-                </summary>
-                <p className="faq__answer">{item.a}</p>
-              </details>
-            ))}
+          <div data-reveal>
+            <FaqList items={plans.faq} />
           </div>
         </div>
       </section>

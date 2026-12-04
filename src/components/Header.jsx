@@ -1,6 +1,7 @@
 import { nav, site, whatsappLink } from '../content.js'
 import { hrefFor } from '../router.js'
 import { WhatsApp } from './Icons.jsx'
+import ReadingProgress from './ReadingProgress.jsx'
 
 export default function Header({ route }) {
   return (
@@ -30,6 +31,7 @@ export default function Header({ route }) {
           </a>
         </div>
       </div>
+      <ReadingProgress />
     </header>
   )
 }

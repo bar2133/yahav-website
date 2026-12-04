@@ -43,6 +43,8 @@ export const home = {
   testimonials: [
     {
       name: 'נועה, 29',
+      // Optional face photo, e.g. 'images/testimonial-noa.jpg'. Empty shows the first letter instead.
+      photo: '',
       // Big figure at the top of the card: number, unit, and a short line under it
       stat: '8',
       unit: 'ק״ג',
@@ -51,6 +53,7 @@ export const home = {
     },
     {
       name: 'אורי, 35',
+      photo: '',
       stat: '40',
       unit: 'ק״ג',
       result: 'תוספת בסקוואט',
@@ -58,15 +61,32 @@ export const home = {
     },
     {
       name: 'מיכל, 42',
+      photo: '',
       stat: '12',
       unit: 'שבועות',
       result: 'מפציעה חזרה לריצה',
       quote: 'בניית כוח הדרגתית וסבלנית. היום אני חזקה יותר משהייתי לפני הפציעה.',
     },
   ],
+  faqPreviewTitle: 'שאלות נפוצות',
+  faqPreviewCount: 2,
+  faqPreviewLink: 'לכל השאלות',
   cta: {
     title: 'מוכנים להתחיל?',
     text: 'שיחת היכרות קצרה, בלי התחייבות – נבין יחד מה המטרה ואיזו תוכנית מתאימה.',
+  },
+  // Form at the bottom of the home page. It only builds a WhatsApp message.
+  contactForm: {
+    title: 'מוכנים להתחיל?',
+    text: 'ממלאים שלושה פרטים, והודעה מסודרת נפתחת אצלכם בוואטסאפ. שיחת ההיכרות ללא עלות וללא התחייבות.',
+    nameLabel: 'שם פרטי',
+    goalLabel: 'מה המטרה?',
+    goals: ['ירידה במשקל', 'חיטוב', 'בניית שריר', 'כושר כללי'],
+    planLabel: 'מסלול שמעניין אתכם',
+    planUnsure: 'עוד לא החלטתי',
+    noteLabel: 'משהו שחשוב שאדע? (לא חובה)',
+    submit: 'פתיחת הודעה בוואטסאפ',
+    hint: 'הפרטים לא נשמרים באתר – הם נכנסים רק להודעת הוואטסאפ שלכם.',
   },
 }
 
@@ -100,6 +120,24 @@ export const about = {
   cta: {
     title: 'רוצים להתאמן איתי?',
     text: 'שלחו הודעה, נכיר בשיחה קצרה ונראה איך אני יכול לעזור לכם להגיע למטרה.',
+  },
+  // Optional second photo (wide, about 21:9), shown under the intro. Empty hides it.
+  secondImage: '',
+  secondImageAlt: 'יהב מדריך מתאמנת במהלך אימון',
+  // Sample week. type: 'train' | 'rest' | 'checkin'
+  week: {
+    title: 'איך נראה שבוע איתי',
+    note: 'שבוע לדוגמה במסלול ליווי מלא. התוכנית בפועל נבנית אישית לפי הלו״ז שלכם.',
+    types: { train: 'אימון', rest: 'מנוחה', checkin: 'צ׳ק-אין' },
+    days: [
+      { day: 'ראשון', type: 'train', text: 'כוח – פלג גוף עליון' },
+      { day: 'שני', type: 'rest', text: 'הליכה או מנוחה פעילה' },
+      { day: 'שלישי', type: 'train', text: 'כוח – פלג גוף תחתון' },
+      { day: 'רביעי', type: 'rest', text: 'התאוששות' },
+      { day: 'חמישי', type: 'train', text: 'כוח – גוף מלא' },
+      { day: 'שישי', type: 'checkin', text: 'מדדים, משוב ועדכון התוכנית' },
+      { day: 'שבת', type: 'rest', text: 'מנוחה מלאה' },
+    ],
   },
   approachTitle: 'איך זה עובד',
   approach: [

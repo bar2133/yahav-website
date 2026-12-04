@@ -1,22 +1,48 @@
+import { useEffect, useRef } from 'react'
 import { about, home, plans, whatsappLink } from '../content.js'
 import { hrefFor } from '../router.js'
 import CountUp from '../components/CountUp.jsx'
-import CtaBand from '../components/CtaBand.jsx'
+import FaqList from '../components/FaqList.jsx'
 import ImageSlot from '../components/ImageSlot.jsx'
 import Marquee from '../components/Marquee.jsx'
+import WhatsAppForm from '../components/WhatsAppForm.jsx'
 import Price from '../components/Price.jsx'
-import { ArrowForward } from '../components/Icons.jsx'
+import { ArrowForward, Chart, Chat, Clipboard, Repeat, Target, Trophy } from '../components/Icons.jsx'
+
+// One icon per principle / per step, in the same order as in content.js
+const PILLAR_ICONS = [Target, Chat, Chart]
+const STEP_ICONS = [Chat, Clipboard, Repeat, Trophy]
 
 const delay = (i) => ({ transitionDelay: `${i * 90}ms` })
 
 export default function Home() {
-  const { hero, pillars, cta } = home
+  const { hero, pillars } = home
+  const mediaRef = useRef(null)
+
+  // Gentle parallax: the top photo scrolls a little slower than the page
+  useEffect(() => {
+    const media = mediaRef.current
+    if (!media || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    let frame = null
+    const update = () => {
+      frame = null
+      if (window.scrollY < 1200) media.style.transform = `translateY(${window.scrollY * 0.25}px)`
+    }
+    const schedule = () => {
+      if (frame === null) frame = requestAnimationFrame(update)
+    }
+    window.addEventListener('scroll', schedule, { passive: true })
+    return () => {
+      window.removeEventListener('scroll', schedule)
+      if (frame !== null) cancelAnimationFrame(frame)
+    }
+  }, [])
 
   return (
     <div className="page">
       <section className="hero">
         {hero.image ? (
-          <picture className="hero__media">
+          <picture className="hero__media" ref={mediaRef}>
             {hero.imageMobile && <source media="(max-width: 560px)" srcSet={hero.imageMobile} />}
             <img src={hero.image} alt="" fetchPriority="high" decoding="async" />
           </picture>
@@ -53,13 +79,21 @@ export default function Home() {
 
       <section className="section section--tight">
         <div className="container pillars">
-          {pillars.map((p, i) => (
+          {pillars.map((p, i) => {
+            const Icon = PILLAR_ICONS[i]
+            return (
             <div className="pillar" key={p.title} data-reveal style={delay(i)}>
+              {Icon && (
+                <span className="icon-badge">
+                  <Icon />
+                </span>
+              )}
               <span className="pillar__num">0{i + 1}</span>
               <h2 className="pillar__title">{p.title}</h2>
               <p className="muted">{p.text}</p>
             </div>
-          ))}
+            )
+          })}
         </div>
       </section>
 
@@ -101,13 +135,23 @@ export default function Home() {
             <h2 className="section-title">{about.approachTitle}</h2>
           </div>
           <div className="steps">
-            {about.approach.map((s, i) => (
+            {about.approach.map((s, i) => {
+              const Icon = STEP_ICONS[i]
+              return (
               <div className="step" key={s.step} data-reveal style={delay(i)}>
-                <div className="step__num">{s.step}</div>
+                <div className="step__top">
+                  {Icon && (
+                    <span className="icon-badge">
+                      <Icon />
+                    </span>
+                  )}
+                  <div className="step__num">{s.step}</div>
+                </div>
                 <h3 className="step__title">{s.title}</h3>
                 <p className="step__text">{s.text}</p>
               </div>
-            ))}
+              )
+            })}
           </div>
         </div>
       </section>
@@ -129,7 +173,7 @@ export default function Home() {
                 <blockquote className="testimonial__quote">{t.quote}</blockquote>
                 <figcaption className="testimonial__person">
                   <span className="testimonial__avatar" aria-hidden="true">
-                    {t.name.charAt(0)}
+                    {t.photo ? <img src={t.photo} alt="" loading="lazy" decoding="async" /> : t.name.charAt(0)}
                   </span>
                   <span className="testimonial__name">{t.name}</span>
                 </figcaption>
@@ -139,7 +183,21 @@ export default function Home() {
         </div>
       </section>
 
-      <CtaBand title={cta.title} text={cta.text} />
+      <section className="section">
+        <div className="container faq-layout">
+          <div data-reveal>
+            <h2 className="section-title">{home.faqPreviewTitle}</h2>
+            <a className="text-link faq-layout__help" href={hrefFor('plans')}>
+              {home.faqPreviewLink} <ArrowForward size={14} />
+            </a>
+          </div>
+          <div data-reveal>
+            <FaqList items={plans.faq.slice(0, home.faqPreviewCount)} />
+          </div>
+        </div>
+      </section>
+
+      <WhatsAppForm />
     </div>
   )
 }

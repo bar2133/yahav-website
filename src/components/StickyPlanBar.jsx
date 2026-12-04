@@ -13,7 +13,13 @@ export default function StickyPlanBar({ messageFor }) {
   const [visible, setVisible] = useState(false)
 
   useEffect(() => {
-    const onScroll = () => setVisible(window.scrollY > SHOW_AFTER_PX)
+    const onScroll = () => {
+      // Hide again once the last plan card has scrolled out of view
+      const cards = document.querySelectorAll('[data-plan-id]')
+      const last = cards[cards.length - 1]
+      const pastPlans = last ? last.getBoundingClientRect().bottom < window.innerHeight * 0.4 : false
+      setVisible(window.scrollY > SHOW_AFTER_PX && !pastPlans)
+    }
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
 

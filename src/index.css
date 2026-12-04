@@ -1302,8 +1302,12 @@ main:focus {
 
 /* every second word is outlined */
 .marquee__track li:nth-child(even) {
-  color: transparent;
-  -webkit-text-stroke: 1px rgb(255 255 255 / 0.75);
+  /* Heebo's heavy letters are built from overlapping shapes, so a plain outline
+     shows the seams inside א and ב. Filling with the strip color on top of a
+     doubled stroke hides them and leaves only the outer 1px line. */
+  color: var(--color-ink);
+  -webkit-text-stroke: 2px rgb(255 255 255 / 0.75);
+  paint-order: stroke fill;
 }
 
 @keyframes marquee {
